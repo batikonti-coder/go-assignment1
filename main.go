@@ -100,6 +100,7 @@ func showShapes() {
 		fmt.Printf("%-10s area: %6.2f  perimeter: %6.2f\n", names[i], s.Area(), s.Perimeter())
 	}
 }
+
 func showCompany() {
 	c := company.NewCompany()
 	c.AddEmployee(1, company.FullTimeEmployee{ID: 1, Name: "Aruzhan", MonthlySalary: 450000})
