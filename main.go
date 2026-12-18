@@ -4,9 +4,11 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/batyrkhan/assignment1/bank"
+	"github.com/batyrkhan/assignment1/company"
 	"github.com/batyrkhan/assignment1/library"
 	"github.com/batyrkhan/assignment1/shapes"
 )
@@ -96,5 +98,51 @@ func showShapes() {
 	fmt.Println("\n=== Shapes ===")
 	for i, s := range list {
 		fmt.Printf("%-10s area: %6.2f  perimeter: %6.2f\n", names[i], s.Area(), s.Perimeter())
+	}
+}
+func showCompany() {
+	c := company.NewCompany()
+	c.AddEmployee(1, company.FullTimeEmployee{ID: 1, Name: "Aruzhan", MonthlySalary: 450000})
+	c.AddEmployee(2, company.PartTimeEmployee{ID: 2, Name: "Dias", HourlyRate: 2500, HoursWorked: 60})
+
+	if err := c.AddEmployee(1, company.FullTimeEmployee{ID: 1, Name: "Copy"}); err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	fmt.Println("\n=== Company ===")
+	c.ListEmployees()
+}
+
+func bankMenu(a *bank.BankAccount) {
+	for {
+		fmt.Println("\n=== Bank ===")
+		fmt.Println("1. Deposit  2. Withdraw  3. Balance  4. Transaction history  0. Back")
+
+		switch read("> ") {
+		case "1":
+			amount, _ := strconv.ParseFloat(read("Amount: "), 64)
+			if err := a.Deposit(amount); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Done.")
+			}
+		case "2":
+			amount, _ := strconv.ParseFloat(read("Amount: "), 64)
+			if err := a.Withdraw(amount); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Done.")
+			}
+		case "3":
+			fmt.Printf("Balance: %.2f\n", a.GetBalance())
+		case "4":
+			for _, t := range a.Transactions {
+				fmt.Println(t)
+			}
+		case "0":
+			return
+		default:
+			fmt.Println("Unknown option")
+		}
 	}
 }
